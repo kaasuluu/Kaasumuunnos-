@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toyota RAV4 kaasumuunnos – aikajana ja reklamaatiot</title>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0;
+        padding: 40px 20px;
+        line-height: 1.7;
+        color: #1a1a1a;
+    }
+
+    h1 {
+        text-align: center;
+        margin: 0 0 15px 0;
+        color: #ffffff;
+        font-size: 2.5em;
+        font-weight: 800;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        letter-spacing: -0.5px;
+    }
+
+    h2 {
+        color: #2d3748;
+        font-size: 1.8em;
+        font-weight: 700;
+        margin: 0 0 25px 0;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #667eea;
+        letter-spacing: -0.3px;
+    }
+
+    h3 {
+        color: #4a5568;
+        font-size: 1.2em;
+        font-weight: 600;
+        margin: 20px 0 10px 0;
+    }
+
+    .wrapper {
+        max-width: 1100px;
+        margin: 0 auto 40px auto;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .section {
+        margin: 60px 0;
+    }
+
+    .section:first-child {
+        margin-top: 0;
+    }
+
+    .timeline {
+        position: relative;
+        margin: 40px auto;
+        padding-left: 40px;
+        border-left: 4px solid #667eea;
+    }
+
+    .event {
+        margin-bottom: 35px;
+        position: relative;
+    }
+
+    .event::before {
+        content: "";
+        position: absolute;
+        left: -43px;
+        top: 6px;
+        width: 18px;
+        height: 18px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        border: 4px solid #ffffff;
+        box-shadow: 0 0 0 3px #667eea;
+        z-index: 1;
+    }
+
+    .event-range {
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 8px;
+        font-size: 1.1em;
+        display: inline-block;
+        background: #f7fafc;
+        padding: 4px 12px;
+        border-radius: 6px;
+        border-left: 4px solid #667eea;
+    }
+
+    .event-title {
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #2d3748;
+        font-size: 1.15em;
+    }
+
+    .event-date {
+        font-weight: 700;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        color: #4a5568;
+        font-size: 1.05em;
+        display: inline-block;
+        background: #edf2f7;
+        padding: 3px 10px;
+        border-radius: 4px;
+    }
+
+    .box {
+        background: #ffffff;
+        padding: 20px 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-top: 12px;
+        white-space: pre-wrap;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+    .box:hover {
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        transform: translateY(-2px);
+    }
+
+    .kkv-box, .cr-box {
+        background: #f7fafc;
+        border-radius: 12px;
+        padding: 24px 28px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        white-space: pre-wrap;
+        border-left: 5px solid #667eea;
+        transition: all 0.3s ease;
+    }
+
+    .kkv-box:hover, .cr-box:hover {
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    ul {
+        margin: 12px 0 12px 20px;
+        padding: 0;
+    }
+
+    ul li {
+        margin: 8px 0;
+        padding-left: 8px;
+        color: #4a5568;
+    }
+
+    ul li::marker {
+        color: #667eea;
+    }
+
+    hr {
+        border: none;
+        border-top: 2px solid #e2e8f0;
+        margin: 24px 0;
+    }
+
+    .label {
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    .summary-badge {
+        display: inline-block;
+        background: #fed7d7;
+        color: #c53030;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 700;
+        margin: 5px 5px 5px 0;
+    }
+
+    .summary-badge.success {
+        background: #c6f6d5;
+        color: #2f855a;
+    }
+
+    .summary-badge.warning {
+        background: #feebc8;
+        color: #c05621;
+    }
+
+    @media (max-width: 768px) {
+        .wrapper {
+            padding: 30px 25px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        body {
+            padding: 20px 15px;
+        }
+
+        .timeline {
+            padding-left: 30px;
+        }
+
+        .event::before {
+            left: -36px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <h1>🚗 Toyota RAV4 Kaasumuunnos</h1>
+    <p style="text-align: center; color: #4a5568; font-size: 1.1em; margin-bottom: 40px;">
+        Aikajana ja reklamaatiot
+    </p>
+
+    <!-- 1) AIKAJANA -->
+    <div class="section">
+        <h2>1. Vikahistorian aikajana</h2>
+
+        <div class="timeline">
+
+            <div class="event">
+                <div class="event-range">17.10.2024</div>
+                <div class="box">
+                    <div class="event-title">Kaasumuunnos tilattu</div>
+                    Toyota RAV4 -auton kaasumuunnoksen asennus tilattu Holstinmäen Autohuollosta.
+                    Sovittu hinta: 4700 €
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">11.–15.11.2024</div>
+                <div class="box">
+                    <div class="event-title">Kaasumuunnos asennettu</div>
+                    Landi Renzo -kaasumuunnosjärjestelmä asennettu autoon.
+                    Sisältää: säiliön asennus, kaasulaitteiston asennus ja säätö, muutoskatsastus sekä käytön opastus.
+                    
+                    <div class="event-date">15.11.2024</div>
+                    Auto muutoskatsastettu. <strong>Moottorivalo syttyi heti kotimatkalla.</strong>
+                    Kilometrilukema: 239 886 km
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">Joulukuu 2024</div>
+                <div class="box">
+                    <div class="event-title">Ensimmäinen huoltokäynti</div>
+                    Käynti Holstinmäellä. Asentaja kertoi vikakoodin johtuneen Webaston lämpötilaerosta.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">3.1.2025</div>
+                <div class="box">
+                    <div class="event-title">Ongelmat jatkuvat</div>
+                    Moottorivalo syttyi uudestaan. Webasto ei käynnistynyt.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">6.1.2025</div>
+                <div class="box">
+                    <div class="event-title">Ensimmäinen virallinen reklamaatio</div>
+                    Reklamaatio tehty sekä KKV:lle että Holstinmäelle.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">21.1.2025</div>
+                <div class="box">
+                    <div class="event-title">Korjausaika sovittu</div>
+                    Holstinmäki antoi korjausajan.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">Tammi-helmikuu 2025</div>
+                <div class="box">
+                    <div class="event-title">Korjaus tehty</div>
+                    Korjaus tehtiin ja kaasumuunnos toimi keväällä normaalisti.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">18.3.2025</div>
+                <div class="box">
+                    <div class="event-title">Ilmoitus ongelman ratkaisusta</div>
+                    Ilmoitin KKV:lle, että ongelma oli poistunut.
+                    <span class="summary-badge success">Toimii normaalisti</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">26.3.2025</div>
+                <div class="box">
+                    <div class="event-title">Ongelma palaa</div>
+                    Moottorivalo alkoi palaamaan uudestaan.
+                    <span class="summary-badge">Vika palautunut</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">3.4.2025</div>
+                <div class="box">
+                    <div class="event-title">Huoltokäynti</div>
+                    Vikakoodit poistettiin ja säätö tehtiin. Lamppu vaihdettiin.
+                    Ei korvausvaatimusta.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">7.4.2025</div>
+                <div class="box">
+                    <div class="event-title">Uusi vikakoodi havaittu</div>
+                    Vikakoodi: C1260 moottorin ohjainlaitteesta
+                    Toimintahäiriö nelivedossa
+                    Työn hinta: 42,50 €
+                    Ei korvausvaatimusta.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">2.5.2025</div>
+                <div class="box">
+                    <div class="event-title">OBD-vikakoodinlukija hankittu</div>
+                    Ostin oman OBD-vikakoodinlukijan seurantaa varten.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">2.5.–12.6.2025</div>
+                <div class="box">
+                    <div class="event-title">Toistuvat vikakoodit</div>
+                    Nollasin vikakoodeja itse useita kertoja, mutta ne palasivat aina.
+                    <span class="summary-badge">Toistuva vika</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">12.6.2025</div>
+                <div class="box">
+                    <div class="event-title">Laaja huoltotoimenpide - Puolat vaihdettu</div>
+                    Huollossa todettiin sylinteri 2 sytytyskatkos.
+                    
+                    Toimenpiteet:
+                    <ul>
+                        <li>Puolan paikka vaihdettiin → vika siirtyi</li>
+                        <li>Uusittiin kaikki puolat</li>
+                        <li>Kaasusuuttimet testattiin → todettiin kunnossa</li>
+                    </ul>
+                    
+                    <strong>Työn hinta: 403 €</strong>
+                    
+                    <span class="summary-badge">Sama vikakoodi jatkui edelleen puolien vaihdon jälkeen</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">14.6.2025</div>
+                <div class="box">
+                    <div class="event-title">Ilmoitus KKV:lle</div>
+                    Ilmoitin KKV:lle, että ongelma oli palannut.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">24.6.–20.7.2025</div>
+                <div class="box">
+                    <div class="event-title">Ajo pelkästään bensalla</div>
+                    Autoa ajettiin pelkästään bensalla, koska uusi kaasusuutin oli tulossa Italiasta.
+                    <span class="summary-badge warning">Kaasulla ajaminen keskeytetty</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">20.7.2025</div>
+                <div class="box">
+                    <div class="event-title">Uusi kaasusuutin asennettu</div>
+                    Kaasusuutin asennettiin takuuseen.
+                    <strong>Todettiin, että varsinainen vika oli suuttimessa, ei puolissa.</strong>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">20.7.–15.10.2025</div>
+                <div class="box">
+                    <div class="event-title">Toimiva jakso</div>
+                    Auto toimi kaasulla moitteettomasti noin 3 kuukautta.
+                    <span class="summary-badge success">Toimii normaalisti</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">15.10.2025 →</div>
+                <div class="box">
+                    <div class="event-title">Ongelmat alkavat uudestaan</div>
+                    Aluksi vikakoodi P0304 satunnaisesti, myöhemmin myös P0300 (useita sytytyskatkoja) ja "liian rikas seos".
+                    
+                    <strong>Vikakoodit ilmenevät lähes kaikilla kaasulla ajetuilla tankillisilla.</strong>
+                    Bensalla ei lainkaan vikakoodeja.
+                    <span class="summary-badge">Vika palautunut</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">17.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Päivitetty reklamaatio lähetetty</div>
+                    Lähetetty päivitetty reklamaatio sekä KKV:lle että Holstinmäelle.
+                    Vaaditaan 403 € puolien vaihdon kustannusten palauttamista.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">19.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Huoltokäynti Holstinmäellä</div>
+                    Todettiin jäähdytysveden ja ottoilman lämpötilaeron olevan liian suuri.
+                    Vikakoodit nollattiin.
+                    
+                    <strong>Ohjeistettiin, ettei koodeja tulisi itse nollata</strong> (vaikka aiemmin oli ohjeistettu päinvastoin).
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">21.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Viisi vikakoodia ilmeni</div>
+                    Auto antoi viisi vikakoodia:
+                    <ul>
+                        <li>Liian rikas seos</li>
+                        <li>Useita sytytyskatkoja</li>
+                        <li>Sylinteri 2 sytytyskatkos</li>
+                        <li>Sylinteri 4 sytytyskatkos</li>
+                        <li>P219A (seossuhteen epätasapaino)</li>
+                    </ul>
+                    Auto vietiin Holstinmäelle vikakoodien kanssa.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">24.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Vikakoodit "liian vanhoja"</div>
+                    Vikakoodit nollattiin ja todettiin, että koodi oli "liian vanha".
+                    Ohjeistettiin tuomaan auto heti uudelleen, jos koodi ilmenee.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">25.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Diagnostiikka ja testaus</div>
+                    Auto vietiin Holstinmäelle ilman koodien nollausta
+                    (sylinteri 4 sytytyskatkos ja liian rikas seos).
+                    
+                    Huollossa epäiltiin auton omaa järjestelmää, <strong>vaikka bensalla ei ole esiintynyt
+                    sytytyskatkoja koko auton käyttöiän aikana</strong> (0–240 000 km).
+                    
+                    <strong>Testaus:</strong>
+                    Sylinterien 3 ja 4 puolat ja tulpat vaihdettiin ristiin.
+                    <span class="summary-badge success">Vika ei siirtynyt → jäi sylinteriin 4</span>
+                    
+                    Tämä osoittaa, että sytytyspuoli on kunnossa.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">27.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Vika palaa nopeasti</div>
+                    Kaasulla ajettaessa ilmeni jälleen vikakoodit:
+                    <ul>
+                        <li>Sylinteri 4 sytytyskatkos</li>
+                        <li>Liian rikas seos</li>
+                    </ul>
+                    Noin 50 km huoltokäynnin jälkeen.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">28.–30.11.2025</div>
+                <div class="box">
+                    <div class="event-title">Testaus bensalla</div>
+                    Ajoimme bensalla noin 200 km.
+                    <span class="summary-badge success">Ei vikakoodeja lainkaan</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">1.–26.12.2025</div>
+                <div class="box">
+                    <div class="event-title">Bensalla ajo "nollaa" vian</div>
+                    Bensalla ajo näyttää nollaavan ECU:n tilan siten, että vikakoodi ei palaudu heti,
+                    vaan vasta pidemmän kaasulla ajetun jakson jälkeen.
+                    
+                    <strong>Tämä ei poista vikaa, vaan ainoastaan viivästyttää sen ilmenemistä.</strong>
+                    
+                    Vika ilmenee aina kaasulla, eikä bensalla ajettaessa koskaan.
+                    <span class="summary-badge">Todistaa: Ongelma kaasumuunnoksessa</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">27.12.2025</div>
+                <div class="box">
+                    <div class="event-title">Vika palaa jälleen</div>
+                    Auto antoi vikakoodin:
+                    <ul>
+                        <li>P0172 (liian rikas seos, Bank 1)</li>
+                    </ul>
+                    Tätä ennen auto oli toiminut kaasulla noin pari viikkoa ilman vikakoodeja.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">29.12.2025</div>
+                <div class="box">
+                    <div class="event-title">Uusi huoltokäynti</div>
+                    Holstinmäellä päällä olivat vikakoodit:
+                    <ul>
+                        <li>P219A (seospoikkeama, Bank 1)</li>
+                        <li>P0172 (liian rikas seos)</li>
+                    </ul>
+                    
+                    Minulle kerrottiin, että <strong>P0172‑koodia ei voi poistaa.</strong>
+                    
+                    Kaasupuolella ei ollut vikakoodeja, mutta auton puolen koodit oli nollattu,
+                    ja P0172 näkyi edelleen ei‑aktiivisena taustalla.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">31.12.2025</div>
+                <div class="box">
+                    <div class="event-title">Uudet vikakoodit</div>
+                    Auto antoi vikakoodit:
+                    <ul>
+                        <li>P0304 (sylinteri 4 sytytyskatkos)</li>
+                        <li>P219A (seospoikkeama)</li>
+                    </ul>
+                    
+                    Koodit nollattiin.
+                    
+                    <strong>Huomio:</strong> Puolien ja tulppien ristiinvaihto oli tehty aiemmin,
+                    eikä vika siirtynyt → sytytyspuoli on kunnossa.
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">1.1.2026</div>
+                <div class="box">
+                    <div class="event-title">Vika ilmenee jälleen kaasulla</div>
+                    Noin 30 km ajon jälkeen auto antoi vikakoodin:
+                    <ul>
+                        <li>P0172 (liian rikas seos)</li>
+                    </ul>
+                    
+                    <strong>Bensiinillä auto toimii moitteettomasti</strong>, ja vika ilmenee ainoastaan CNG:llä.
+                    
+                    <span class="summary-badge">Todistaa: Moottori ja sytytyspuoli kunnossa, ongelma kaasujärjestelmässä</span>
+                </div>
+            </div>
+
+            <div class="event">
+                <div class="event-range">6.1.2026</div>
+                <div class="box">
+                    <div class="event-title">Hakemus Kuluttajariitalautakunnalle</div>
+                    Ratkaisupyyntö lähetetty Kuluttajariitalautakunnalle.
+                    
+                    <strong>Vaatimukset:</strong>
+                    <ul>
+                        <li>Kaupan purku: 4700 €</li>
+                        <li>Puolien vaihdon kustannukset: 403 €</li>
+                        <li>Matkakulut: 102,60 €</li>
+                        <li>Käyttövoimavero ja muut kulut: 194,60 €</li>
+                    </ul>
+                    
+                    <strong>Yhteensä: 5400 €</strong>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 2) KKV-VIESTI 17.11.2025 -->
+    <div class="section">
+        <h2>2. KKV:lle lähetetty viesti (17.11.2025)</h2>
+        <div class="kkv-box">
+6.1.2025
+
+Tässä KKV:lle lähtenyt 17.11.2025 viesti:
+
+Hei,
+
+Soitin tänään Esa Soukalle. Alla tiivistelmä tänään jätetystä reklamaation päivityksestä jonka lähetin jo Holstinmäelle:
+
+Olen aiemmin tehnyt reklamaation Toyota RAV4 -autoni kaasumuunnoksesta (8.1.2025). Auto on ollut useita kertoja Holstinmäen Autohuollossa, mutta ongelmat eivät ole poistuneet.
+
+Keskeiset ongelmat:
+
+Autoon ilmenee kaasulla ajettaessa vikakoodit P0304, P0300 ja "liian rikas seos".
+
+Bensiinillä auto toimii moitteettomasti.
+
+Ongelma on jatkunut useista huoltokäynneistä huolimatta.
+
+Ylimääräiset kustannukset:
+
+12.6.2025 huollossa vaihdettiin kaikki puolat (403 €), vaikka myöhemmin todettiin, että vika johtui viallisesta kaasusuuttimesta.
+
+Puolien vaihdosta ei ollut pysyvää hyötyä, joten katson veloituksen perusteettomaksi.
+
+Vaatimukset:
+
+Virheen korjaaminen takuun puitteissa viipymättä.
+
+Ylimääräisten kustannusten (403 € puolien vaihdosta) palauttaminen.
+
+Mikäli korjausta ei voida tehdä, kaupan purku ja maksamani 4 700 € palautus.
+
+Auto on varattu uudelleen huoltoon 19.11.2025 klo 14. Mikäli asia ei ratkea huollossa, pyydän kirjallista vastausta reklamaatiooni viimeistään 14 päivän kuluessa.
+
+Ystävällisin terveisin,
+[Yhteystiedot poistettu]
+        </div>
+    </div>
+
+    <!-- 3) KULUTTAJARIITALAUTAKUNTA -->
+    <div class="section">
+        <h2>3. Kuluttajariitalautakunnalle tehty ratkaisupyyntö</h2>
+        <div class="cr-box">
+Kuluttajariitalautakuntaan lähetetty noin viikko sitten.
+
+Oletko ollut yhteydessä vastapuoleesi?
+Kyllä
+
+Milloin huomasit virheen?
+15.11.2024
+
+Milloin valitit ensimmäisen kerran?
+06.01.2025
+
+Oletko saanut hyvitystä?
+En
+
+Onko virhettä tarjouduttu korjaamaan / oikaisemaan?
+Kyllä
+
+Miten ja kenen toimesta?
+Terragas Oulun / Holstinmäen Autohuollon toimesta. Korjaus ei ole onnistunut kohtuullisen ajan sisällä vaan vika on toistunut yli vuoden tasaisin väliajoin. 12.6.2025 myös veloitettiin ylimääräinen summa 402,90 € puolien vaihdosta. Yksi puola hajosi rikkinäisen kaasusuuttimen takia.
+
+Milloin virhe on korjattu?
+2024–2026
+
+Korjauskustannusten määrä:
+402,90 €
+
+Kuka vastasi korjauskustannuksista?
+Minä
+
+Oletko ollut yhteydessä kuluttajaneuvontaan?
+Kyllä
+
+Oletko kuluttaja itse vai asiamies?
+Kuluttaja
+
+Ratkaisun pyytäjän yhteystiedot:
+[Yhteystiedot poistettu]
+
+Korjaamo:
+Holstinmäen Autohuolto Oy
+Y-tunnus 2802208-4
+Kaarnikkatie 1
+90820 KELLO, Suomi
+info@holstinmaenautohuolto.com
+Puhelin: 050 337 6060
+
+Mitä riita koskee?
+Virhettä, ajoneuvon vahingoittumista palveluksen aikana sekä muuta sopimusrikkomusta.
+
+Ratkaisupyynnön aihe:
+Pyydän ratkaisua Toyota RAV4 -autoon tehdyn kaasumuunnoksen virheisiin. Muunnoksen jälkeen auto on antanut jatkuvasti vikakoodeja (P0304, P0300, P0172, P219A, P0302, P0301, "tuntematon vikakoodi"), vaikka bensiinillä auto toimii normaalisti. Kaasulla neliveto, vakionopeudensäädin ja luistonesto kytkeytyvät pois ja ajo on jouduttu keskeyttämään sytytyskatkosten ja katalysaattorivaurion riskin vuoksi. Lisäksi minulta veloitettiin 403 €, vaikka puola rikkoutui virheellisen kaasusuuttimen vuoksi.
+
+Lyhyt ratkaisupyyntö:
+Pyydän Kuluttajariitalautakunnalta ratkaisua Toyota RAV4 -autoon tehdyn kaasumuunnoksen virheisiin ja niistä aiheutuneisiin kustannuksiin. Muunnoksen jälkeen auto on antanut jatkuvasti vikakoodeja (P0304, P0300, P0172, P219A, P0302, P0301, "tuntematon vikakoodi"), jotka ilmenevät vain kaasulla ajettaessa. Bensiinillä auto toimii moitteettomasti. Kaasulla neliveto, vakionopeudensäädin ja luistonesto kytkeytyvät pois, ja kaasulla ajo on jouduttu keskeyttämään sytytyskatkosten ja katalysaattorivaurion riskin vuoksi. Vikaa ei ole saatu korjattua useista huoltokäynneistä huolimatta. Lisäksi minulta veloitettiin 403 € puolien vaihdosta, vaikka puola rikkoutui virheellisen kaasusuuttimen vuoksi ja varsinainen vika oli suuttimessa. Pyydän lautakuntaa ottamaan kantaa virheen olennaisuuteen, oikeuteeni kaupan purkuun (4700 €) sekä perusteettomasti veloitettujen kustannusten palauttamiseen.
+
+Sopimuksen tiedot:
+Työ: Toyota RAV4 -auton kaasumuunnoksen asennus Landi Renzo -järjestelmällä, sisältäen säiliön asennuksen, kaasulaitteiston asennuksen ja säädön, muutoskatsastuksen sekä käytön opastuksen.
+Työ tilattu: 17.10.2024.
+Auto viety korjaamolle: 18.11.2024.
+Kilometrilukema palvelusta tehtäessä: 239886 km.
+Kilometrilukema virheen havaitessa: 239900 km.
+Sovittu aloituspäivä: 11.11.2024.
+Sovittu valmistumispäivä: 15.11.2024.
+Toteutunut aloituspäivä: 11.11.2024.
+Toteutunut valmistumispäivä: 15.11.2024.
+
+Ajoneuvo:
+Toyota RAV4, rekisterinumero MMK-210.
+
+Työ:
+Kaasumuutospaketti.
+
+Hinta:
+4700 €, maksettu kokonaan.
+Maksutapa: luotto (kortti, Svea ja Resurs Bank).
+
+Vaatimukset korjaamolle (Holstinmäen Autohuolto Oy):
+Vaadin kaasumuunnoksen kaupan purkua (4700 €), kaasusuuttimen hajoittaman puolan vaihdon 403 € maksun palauttamista, matkakulujen korvaamista (180 km × 0,57 €/km = 102,60 €), käyttövoimaveroa noin 11 kuukaudelta, kun asia on kuluttajariitalautakunnan käsittelyssä ja kaasulla ei voi ajaa, sekä puhelukustannuksia KKV:n kanssa, kaksi viimeistä yhteensä 194,60 €. Kokonaissumma on 5400 €.
+
+Perustelut:
+Kaasumuunnoksen jälkeen auto on antanut toistuvasti vikakoodeja (mm. P0304, P0300, P0172, P219A, P0302, P0301, "tuntematon vikakoodi"), jotka ilmenevät ainoastaan kaasulla ajettaessa. Bensiinillä auto toimii normaalisti. Kaasulla ajettaessa moottorin toimintahäiriö aiheuttaa sen, että neliveto, luistonesto ja vakionopeudensäädin kytkeytyvät pois päältä. Tämä heikentää auton turvallisuutta ja käyttöominaisuuksia erityisesti talviolosuhteissa ja tekee autosta epäluotettavan. Auto on ollut korjaamolla useita kertoja, mutta vikaa ei ole saatu korjattua. Kyseessä ei ole vähäinen tai satunnainen häiriö, vaan toistuva ja olennaisesti auton käyttöä haittaava virhe, joka liittyy nimenomaan tehtyyn kaasumuunnokseen. Korjaamo on itsekin todennut, että kyseessä on ajoittain ilmenevä ja teknisesti haastava vika, jota he eivät ole pystyneet korjaamaan. Kuluttajansuojalain mukaan palvelussa on olennainen virhe, kun lopputulos ei vastaa sovittua eikä virhettä saada korjattua kohtuullisessa ajassa. Lisäksi minulta veloitettiin 403 € puolien vaihdosta, vaikka puola oli rikkoutunut virheellisen kaasusuuttimen vuoksi ja varsinainen vika oli suuttimessa, joka myöhemmin vaihdettiin takuuseen. Puolien vaihto ei korjannut vikaa. Näin ollen kustannus on perusteeton ja vaadin sen palauttamista. Olen käynyt korjaamolla yhteensä arviolta 12 kertaa vian selvittämiseksi. Matkaa Holstinmäelle on 7 km suuntaansa (10 käyntiä) ja Nikintielle 10 km suuntaansa (2 käyntiä). Lisäksi olemme joutuneet käyttämään kahta autoa, koska emme ole voineet jäädä odottamaan korjaamolle, vaan auto on täytynyt jättää sinne ja hakea myöhemmin. Matkakuluja on kertynyt yhteensä noin 180 km, joista pyydän korvausta verottajan kilometrikorvauksen mukaisesti (0,57 €/km). Koska vikaa ei ole saatu korjattua useista yrityksistä huolimatta, auto ei vastaa sitä mitä sovittiin, eikä sitä voi käyttää kaasulla turvallisesti tai luotettavasti. Tämän vuoksi vaadin kaupan purkua muun hyvityksen sijaan.
+
+Yhteenlaskettu rahallinen vaatimus:
+5400 €.
+        </div>
+    </div>
+
+    <!-- 4) 17.11. PÄIVITYS KORJAAMOLLE -->
+    <div class="section">
+        <h2>4. 17.11.2025 – Päivitys korjaamolle</h2>
+        <div class="box">
+Hei,
+
+Viittaan 8.1.2025 tekemääni reklamaatioon Toyota RAV4 -autoni kaasumuunnoksesta. Auto vietiin huoltoon, jossa puolat vaihdettiin ja kaasusuuttimet testattiin, mutta sama vikakoodi jatkui edelleen.
+
+Auto toimi 24.7.–15.10.2025 ilman vikakoodeja, mutta sen jälkeen ongelma palasi. Nykyisin ilmenevät seuraavat vikakoodit kaasulla ajettaessa:
+
+P0304 (sylinteri 4 sytytyskatkos)
+"Liian rikas seos"
+P0300 (useita sytytyskatkoja)
+
+Bensiinillä ajettaessa auto toimii moitteettomasti. Auto on varattu uudelleen huoltoon keskiviikolle klo 14. Olen kuitenkin huolissani ylimääräisistä kustannuksista, joita liike on veloittanut takuu­korjauksen yhteydessä.
+
+Erillinen reklamaatio puolien vaihdosta 12.6.2025
+12.6.2025 huollossa todettiin sylinteri 2 sytytyskatkos.
+
+Puolan paikka vaihdettiin ja vika siirtyi → uusittiin kaikki puolat.
+
+Kaasusuuttimet testattiin, todettiin kunnossa.
+
+Työn hinta: 403 €.
+
+Puolien vaihdon jälkeen sama vikakoodi jatkui edelleen. Myöhemmin todettiin, että vika johtui viallisesta takuuseen vaihdetusta kaasusuuttimesta, eikä puolien vaihdosta ollut pysyvää hyötyä. Puolan rikkoutuminen johtui rikkinäisestä kaasusuuttimesta.
+
+Johtopäätös: Koska kyseessä oli takuu­korjauksen yhteydessä tehty toimenpide, katson että veloitus 403 € on perusteeton ja vaadin summan palauttamista.
+
+Yhteenveto vaatimuksista
+Vaadin:
+
+Virheen korjaamista viipymättä takuun puitteissa
+Ylimääräisten kustannusten (403 € puolien vaihdosta) korvaamista
+Mikäli korjausta ei voida tehdä, kaupan purkua ja maksamani 4 700 € palauttamista
+
+Liite: aikajana tapahtumista 15.11.2024–15.10.2025
+15.11.2024 – Auto muutoskatsastettu. Moottorivalo syttyi heti kotimatkalla.
+
+12/2024 – Käynti Holstinmäellä. Asentaja kertoi vikakoodin johtuneen Webaston lämpötilaerosta.
+
+3.1.2025 – Moottorivalo syttyi uudestaan, Webasto ei käynnistynyt.
+
+6.1.2025 – Ensimmäinen reklamaatio KKV:lle ja Holstinmäelle.
+
+21.1.2025 – Holstinmäki antoi korjausajan.
+
+01–02/2025 – Korjaus tehtiin, kaasumuunnos toimi keväällä normaalisti.
+
+18.3.2025 – Ilmoitin KKV:lle, että ongelma oli poistunut.
+
+26.3.2025 – Moottorivalo alkoi palaamaan uudestaan.
+
+3.4.2025 – Koodit poistettiin ja säätö tehtiin. Lampun vaihto. Ei korvausvaatimusta.
+
+7.4.2025 – Kuitti: Vikakoodi C1260 moottorin ohjainlaitteesta, toimintahäiriö nelivedossa. Työn hinta 42,50 €. Ei korvausvaatimusta.
+
+2.5.2025 – Ostin oman OBD-vikakoodinlukijan.
+
+2.5.–12.6.2025 – Nollasin vikakoodeja itse useita kertoja, mutta ne palasivat aina.
+
+12.6.2025 – Huollossa todettiin sylinteri 2 sytytyskatkos. Puolan paikka vaihdettiin ja vika siirtyi. Uusittiin kaikki puolat ja kaasusuuttimet testattiin, todettiin kunnossa. Työn hinta 403 €. Puolien vaihdon jälkeen sama vikakoodi jatkui edelleen.
+
+14.6.2025 – Ilmoitin KKV:lle, että ongelma oli palannut.
+
+24.6.–20.7.2025 – Autoa ajettiin pelkästään bensalla, koska uusi suutin oli tulossa Italiasta.
+
+20.7.–15.10.2025 – Suutin asennettiin, ja auto toimi kaasulla moitteettomasti noin 3 kuukautta.
+
+15.10.2025 → – Ongelmat alkoivat uudestaan. Aluksi vikakoodi P0304 satunnaisesti, myöhemmin myös P0300 (useita sytytyskatkoja) ja "liian rikas seos". Nykyisin vikakoodit ilmenevät lähes kaikilla kaasulla ajetuilla tankillisilla, bensalla ei lainkaan.
+
+Koska auto on varattu huoltoon keskiviikolle klo 14, odotan että reklamaatio käsitellään viimeistään huollon yhteydessä. Mikäli asia ei ratkea huollossa, pyydän kirjallista vastausta reklamaatiooni viimeistään 14 päivän kuluessa.
+
+Ystävällisin terveisin,
+[Yhteystiedot poistettu]
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
